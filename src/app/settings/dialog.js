@@ -1,4 +1,4 @@
-import {chinese} from '../i18n/locale.js'
+import {searchIndex} from '../i18n/search.js'
 import {attr,button,div,h,icon,info,span} from '../ui.js'
 import {integrationPages} from '../api-keys.js'
 import {settingsSession} from './session.js'
@@ -46,7 +46,7 @@ export function settingsDialog(ctx,start='editor'){
         ...Array.from(page.content.querySelectorAll('[aria-label]'),el=>el.getAttribute('aria-label'))]
       const walker=document.createTreeWalker(page.content,NodeFilter.SHOW_TEXT)
       while(walker.nextNode())terms.push(walker.currentNode.data)
-      page.index=[...terms,...terms.map(chinese)].join(' ').toLowerCase()
+      page.index=searchIndex(terms)
       const scope=page.scope||(page.project?'Current project':page.account?'Local account':'This browser')
       const note=page.project?'Save the project to keep these changes in its file.':
         page.account?'Saved on this computer for your account. Keys stay out of project files.':null

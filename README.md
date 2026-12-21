@@ -6,24 +6,22 @@
 
 ## 在本机启动
 
-1. 安装 [Node.js](https://nodejs.org/) 22.12 或更高版本，推荐使用 Node.js 24。准备桌面版 Chrome 或 Edge。
-2. 在发布页下载 **Source code (zip)**，解压后在含有 `package.json` 的目录打开终端。
-3. 首次运行 `npm ci` 安装依赖，再运行 `npm start`。后续只需 `npm start`。
+安装 Node.js 22.12 或更高版本，准备桌面版 Chrome 或 Edge。在发布页下载 **Source code (zip)**，解压后在含有 `package.json` 的目录运行以下命令。
 
 ```sh
 npm ci
 npm start
 ```
 
-打开 [本地编辑器](http://localhost:5848/editor)。点击**连接**，确认授权窗口显示的是你启动的 `http://localhost:5848`，再点击 **Allow connection**。使用期间保持终端运行，按 **Ctrl+C** 停止本次启动的服务。若已有本地助手在运行，可用 `npm run dev` 单独启动编辑器。
+打开[本地启动页](http://localhost:5848/)。后续只需运行 `npm start`，按 **Ctrl+C** 停止。
 
-首次使用需要另行准备角色资源。请先查看[下载说明](docs/packages.md)和[第三方条款](LICENSES.md)。发布包不含个人项目、付费服务密钥或需单独获取的角色模型。
+**从 1.2 起，完整编辑角色需要单独准备私有预览资源。** 未配置时只能浏览启动页和模板。请先阅读[资源说明](docs/packages.md#browser-preview)和[第三方条款](LICENSES.md)，按[中文指南](docs/zh-CN.md)配置好资源后重启。旧版 Companion 资源包无法直接替代新目录。仍依赖旧资源的用户可以保留 [v1.1.0-zh.1](https://github.com/trsoliu/humanoit/releases/tag/v1.1.0-zh.1)。
 
 ## 语言与更新
 
-此分支默认使用简体中文，点击顶栏 **EN** 或 **中文** 可随时切换。身体参数和设置支持中英文搜索。少数专业工具、错误提示、独立授权页和许可原文保持英文。
+本分支首次启动默认使用简体中文。点击启动页、编辑器顶栏或本地助手连接窗口中的 **EN** 或 **中文** 切换语言。身体参数和设置均支持中英文搜索。部分专业术语、独立授权页和许可原文保留英文。
 
-中文版跟踪原项目的 `main` 分支。每次发布会列出对应的上游提交和验证结果。升级前请先保存项目。请从本仓库获取中文版，下方英文介绍中的在线链接指向原作者的网站。
+中文版跟踪原项目的 `main` 分支。每次发布会列出对应的上游提交和验证结果。升级前请备份项目。下方保留原作者的介绍，其中的在线编辑器和赞助链接指向原作者的网站。
 
 原作者保留作品署名和相应权利。代码遵循 [MIT 许可](LICENSE)，第三方资源适用各自条款。
 
@@ -47,7 +45,16 @@ npm start
 [![Node.js 22.12 or newer](https://img.shields.io/badge/Node.js-22.12%2B-567846?style=flat-square)](#run-locally)
 [![GLB and OBJ export](https://img.shields.io/badge/export-GLB_%C2%B7_OBJ-82609d?style=flat-square)](#save-and-export)
 
-[![Donate any amount via Stripe](https://img.shields.io/badge/Donate-any_amount-46672f?style=for-the-badge)](https://humanoit.dev/donate)
+## Support Humanoit
+
+<a href="https://github.com/azakhary"><img src="https://avatars.githubusercontent.com/u/2115888?v=4&amp;s=240" width="120" height="120" alt="Avetis Zakharyan"></a>
+
+**Hi, I’m Avetis. I built Humanoit myself.**
+
+If it helps you, you can buy me a coffee to help cover server and token costs.<br>
+It would mean a lot to me!
+
+### [☕ Buy me a coffee](https://humanoit.dev/donate)
 
 [Run locally](#run-locally) · [简体中文](docs/zh-CN.md) · [First character](#your-first-character) · [Editor guide](docs/editor.md) · [Export](#save-and-export) · [Contribute](CONTRIBUTING.md)
 
@@ -70,22 +77,18 @@ Sculpt a smile. Comb and trim individual locks of hair. Draw a 2D pattern, sew t
 <a href="docs/images/tiptoe.webp"><img src="docs/images/tiptoe.webp" width="17.2%" alt="Side view of a raised heel with the toes flexed against the floor"></a>
 </p>
 
-The editor runs in desktop Chrome or Edge. **Humanoit Companion is required**, even for the first character. It prepares the character files on your computer and runs optional tools such as [cloth simulation](docs/companion.md#optional-models-and-solvers). You choose where to save your projects.
+The local browser preview opens Petite in desktop Chrome or Edge without Companion. You choose where to save your projects. Native tools such as [cloth simulation](docs/companion.md#optional-models-and-solvers) still use Companion.
 
 ## Run locally
 
-Use **Node.js 22.12 or newer**. From the repository root, run
+Use **Node.js 22.12 or newer**. This preview needs a [prepared private asset directory](docs/packages.md#browser-preview). Set `HUMANOIT_PREVIEW_HOME` in the ignored `.env.local` file to its absolute path. From the repository root, run
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open [localhost:5848/editor](http://localhost:5848/editor). The first setup downloads up to about **186 MB** of editor files, plus the installer and any missing tools. No AI account is required.
-
-1. **Start Companion.** Review **Show command**, copy the Terminal or PowerShell command and run it in a second terminal. Leave it open. If Companion is already running, go straight to **Connect**.
-2. **Connect and download.** Verify the editor address in the approval window, choose **Allow connection**, review the listed packages and terms, then choose **Download**.
-3. Choose your Projects folder from **Open** or **Save As**. With **Remember this connection** enabled, Humanoit reconnects until you choose **Disconnect** in **Settings → Integrations → Companion**. If Companion stops, use the same command to start the installed copy.
+Open [localhost:5848](http://localhost:5848/) and choose **New Project**. The browser downloads about 83 MB of character data on first use. Choose a Projects folder from **Open** or **Save As**.
 
 [First launch and troubleshooting](docs/editor.md#first-launch) · [System requirements](docs/packages.md#what-a-new-computer-still-needs) · [What runs locally](docs/companion.md#what-runs-where)
 

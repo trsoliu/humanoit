@@ -27,7 +27,7 @@ export function commandPanel(install,{onCopy,update=false}={}){
   const preview=h('details','companion-preview',summary,field)
   const files=Math.ceil(editorFileSize().total/1e6)
   const meta=div('companion-size',
-    span('',(size/1e6).toFixed(1)+' MB installer + up to '+files+' MB of editor files after approval'),
+    span('',(size/1e6).toFixed(1)+' MB installer'+(files?' + up to '+files+' MB of editor files after approval':'')),
     span('','Node.js and Python tools download separately if needed.'))
   const panel=div('companion-install',div('companion-build',!update&&ai,shell),guide,
     div('companion-details',update?span('',(size/1e6).toFixed(1)+' MB installer · keeps existing packages'):meta,preview))

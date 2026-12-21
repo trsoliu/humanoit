@@ -1,5 +1,5 @@
 import {sourceText} from '../i18n/editor-locale.js'
-import {chinese} from '../i18n/locale.js'
+import {searchIndex} from '../i18n/search.js'
 import {attr,clamp,div,icon,h} from '../ui.js'
 import {pref,setPref} from '../preferences.js'
 
@@ -61,7 +61,7 @@ export function filterFields(ctx,fields,keep){
       const label=row.querySelector('label,.line-label,.metric-name')||row
       const section=row.closest('details')?.querySelector('.section-title,summary')
       const terms=[sourceText(label),section?sourceText(section):'',row.dataset.search||'']
-      row.hidden=!!query&&![...terms,...terms.map(chinese)].join(' ').toLowerCase().includes(query)
+      row.hidden=!!query&&!searchIndex(terms).includes(query)
     }
     for(const g of groups){
       const children=rows.filter(row=>g.contains(row))

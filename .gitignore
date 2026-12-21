@@ -123,6 +123,7 @@ leg-widths.json
 *.dng
 *.DNG
 !/public/humanoit.png
+!/public/wizard/fitting-template.png
 !/public/humanoit-favicon.png
 !/public/hair-bust/lime-back.png
 !/public/hair-bust/lime-front.png
@@ -175,6 +176,7 @@ leg-widths.json
 *.npz
 
 !/public/thumbs/bodies/anime.webp
+!/public/thumbs/bodies/petite.webp
 !/public/thumbs/faces/anime.webp
 !/public/thumbs/faces/neutral.webp
 !/public/thumbs/faces/sora-05.webp

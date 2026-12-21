@@ -1,4 +1,6 @@
-import {chinese,localeFor} from './locale.js'
+import {translate,useLocale} from './engine.js'
+import {base,loadLocale,preferredLocale} from './locales.js'
+import {pref,setPref} from '../preferences.js'
 import './locale.css'
 
 export function sourceText(element){
@@ -7,27 +9,27 @@ export function sourceText(element){
   return entry&&text.data===entry.rendered?entry.source:element.textContent
 }
 
-const preference='humanoit.editor.language'
 const attributes=['title','placeholder','aria-label','alt']
 const skip='script,style,code,pre,textarea,svg,canvas,[contenteditable],[translate=no],.pg-project-tab-name,.pg-project-option,.pg-welcome-project-copy,.pg-welcome-project-icon'
 const translations=new WeakMap()
-let language='en',observer
+let language=base,observer
 
 // Retain the original string per node, including when a live status is replaced.
 // Values, event handlers, shortcut keys and project state are never rebound.
 function localize(node,key,raw,set){
   const saved=translations.get(node)
   const last=saved?.get(key)
-  if(last&&raw===last.rendered){
-    if(language==='en'){set(last.source);saved.delete(key)}
+  // A node still showing an earlier translation is rendered again from its source.
+  const source=last&&raw===last.rendered?last.source:raw
+  const rendered=source?(language===base?source:translate(source)):''
+  if(rendered===raw||!rendered){
+    // Never write an identical value: the observer would fire again and loop.
+    // Keep the mapping while the node still shows a translation of its source.
+    if(last&&raw!==last.rendered)saved.delete(key)
     return
   }
-  if(last)saved.delete(key)
-  if(!raw||language==='en')return
-  const rendered=chinese(raw)
-  if(rendered===raw)return
   const record=saved||new Map()
-  record.set(key,{source:raw,rendered})
+  record.set(key,{source,rendered})
   translations.set(node,record)
   set(rendered)
 }
@@ -56,23 +58,36 @@ function update(records){
     else for(const node of record.addedNodes)if(node.isConnected)walk(node)
   }
 }
-function apply(next){
+function apply(definition){
   observer?.disconnect()
-  language=next
-  document.documentElement.lang=next
+  useLocale(definition)
+  language=definition.id
+  document.documentElement.lang=definition.id
   for(const button of document.querySelectorAll('.editor-language'))paint(button)
-  if(next!=='en'||observer)walk(document.body)
-  if(language==='zh-CN'){
+  walk(document.body)
+  if(language!==base){
     observer??=new MutationObserver(update)
     observer.observe(document.body,{childList:true,subtree:true,characterData:true,attributeFilter:attributes})
   }
 }
-export function initLocale(){
-  let saved
-  try{saved=localStorage.getItem(preference)}catch{}
+export async function initLocale(){
   const requested=new URLSearchParams(location.search).get('lang')
-  apply(localeFor(['en','zh-CN'].includes(requested)?requested:saved,['zh-CN']))
+  // Respect choices saved by earlier Chinese releases before falling back to Chinese.
+  let legacy
+  try{legacy=localStorage.getItem('humanoit.editor.language')}catch{}
+  apply(await loadLocale(preferredLocale(requested,pref('language'),legacy,'zh-CN')))
 }
+export function currentLanguage(){return language}
+export function applyLanguage(definition){
+  apply(definition)
+  // A saved choice must win over a stale ?lang= link on the next reload.
+  const url=new URL(location.href)
+  if(url.searchParams.has('lang')){
+    url.searchParams.delete('lang')
+    history.replaceState(history.state,'',url)
+  }
+}
+
 function paint(button){
   const zh=language==='zh-CN'
   button.textContent=zh?'EN':'中文'
@@ -81,19 +96,15 @@ function paint(button){
   button.setAttribute('aria-label',button.title)
 }
 export function languageButton(){
-  const element=document.createElement('button')
-  element.className='editor-language'
-  element.type='button'
-  element.translate=false
-  paint(element)
-  element.onclick=()=>{
-    apply(language==='zh-CN'?'en':'zh-CN')
-    try{localStorage.setItem(preference,language)}catch{}
-    const url=new URL(location.href)
-    if(url.searchParams.has('lang')){
-      url.searchParams.delete('lang')
-      history.replaceState(history.state,'',url)
-    }
+  const button=document.createElement('button')
+  button.className='editor-language'
+  button.type='button'
+  button.translate=false
+  paint(button)
+  button.onclick=async()=>{
+    const next=language==='zh-CN'?'en':'zh-CN'
+    applyLanguage(await loadLocale(next))
+    setPref('language',next)
   }
-  return element
+  return button
 }

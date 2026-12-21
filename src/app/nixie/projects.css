@@ -202,8 +202,6 @@
   transform: translateX(2px);
 }
 
-/* One entry point in the launcher, another on the editor's project bar. */
-.pg-welcome-start-btn.pg-open-wizard,
 .pg-app-actions button.pg-open-wizard {
   border-color: #5a8eed;
   background: #2361c8;
@@ -211,7 +209,6 @@
   box-shadow: inset 0 1px rgb(255 255 255 / 0.12), 0 2px 5px rgb(0 0 0 / 0.16);
 }
 
-.pg-open-wizard.pg-welcome-start-btn:hover:not(:disabled),
 .pg-app-actions .pg-open-wizard:hover:not(:disabled) {
   background: #306dd7;
   border-color: #8ab4ff;
@@ -221,26 +218,6 @@
 .pg-open-wizard:focus-visible {
   outline: 2px solid #a6c7ff;
   outline-offset: 2px;
-}
-
-.pg-open-wizard .pg-welcome-start-icon {
-  background: rgb(255 255 255 / 0.12);
-  border-color: rgb(255 255 255 / 0.22);
-  color: inherit;
-}
-
-.pg-open-wizard .pg-welcome-start-title {
-  color: inherit;
-}
-
-.pg-open-wizard .pg-welcome-start-desc {
-  color: #f2f6ff;
-}
-
-.pg-open-wizard .pg-welcome-start-chevron,
-.pg-open-wizard.pg-welcome-start-btn:hover:not(:disabled) .pg-welcome-start-chevron {
-  color: inherit;
-  opacity: 1;
 }
 
 .pg-welcome-foot {
@@ -774,3 +751,14 @@ dialog.pg-project-launcher:not([open]),dialog.pg-project-modal:not([open]){displ
   .pg-welcome-start-title{font-size:12px;white-space:normal}
 }
 @media(max-height:540px){.pg-welcome-more{flex-wrap:wrap}}
+
+.pg-preview-setup {
+  margin: 12px 16px 0;
+  padding: 8px 12px;
+  border-left: 3px solid var(--pg-accent-2);
+  background: var(--pg-sunken);
+  color: var(--pg-text);
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
